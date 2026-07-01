@@ -1,0 +1,16 @@
+pipeline {
+  agent any
+  stages {
+    stage('Checkout'){steps{checkout scm}}
+    stage('Build Image'){
+      steps{
+        sh 'docker build -t demo-app:latest app/'
+      }
+    }
+    stage('Deploy'){
+      steps{
+        sh 'kubectl apply -f kubernetes/'
+      }
+    }
+  }
+}
